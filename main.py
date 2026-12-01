@@ -116,8 +116,8 @@ def render_with_pil():
     for i in range(5):
         y = y_top + i * gap
         draw.line([x0, y, x1, y], fill=INK, width=3)
-    draw.text((x0 + 4, y_top - gap * 1.35), "\U0001D11E",
-              font=font("music", int(gap * 4.9)), fill=INK)
+    draw.text((x0 + 4, y_top - gap * 1.2), "\U0001D11E",
+              font=font("music", int(gap * 4.4)), fill=INK)
     ts = font("serif_b", int(gap * 1.7))
     draw.text((x0 + gap * 3.4, y_top - 4), "4", font=ts, fill=INK)
     draw.text((x0 + gap * 3.4, y_top + gap * 2 - 4), "4", font=ts, fill=INK)
@@ -126,7 +126,16 @@ def render_with_pil():
 
     note_x0 = x0 + gap * 6.2
     note_x1 = x1 - 40
-    xs = [note_x0 + (note_x1 - note_x0) * i / 7 for i in range(8)]
+    # Beat-proportional spacing, tempered halfway toward even spacing so
+    # eighth notes sit closer without crowding their labels.
+    starts = []
+    t = 0.0
+    for b in BEATS:
+        starts.append(t)
+        t += b
+    total_beats = t
+    xs = [note_x0 + (note_x1 - note_x0) * (0.5 * (s + b / 2) / total_beats + 0.5 * i / 7)
+          for i, (s, b) in enumerate(zip(starts, BEATS))]
 
     def note_y(note):
         return y_top + gap * 4 - staff_step(note) * (gap / 2)
@@ -138,9 +147,29 @@ def render_with_pil():
         notehead(x, y)
 
     stem_len = gap * 3.4
+    # Beam pairs share one stem direction, set by the note farthest from
+    # the middle line - the engraving rule the eye expects.
+    beam_of = {}
+    i = 0
+    while i < len(BEATS):
+        if BEATS[i] == 0.5 and i + 1 < len(BEATS) and BEATS[i + 1] == 0.5 \
+                and abs(starts[i] - round(starts[i])) < 1e-9:
+            beam_of[i] = i + 1
+            beam_of[i + 1] = i
+            i += 2
+        else:
+            i += 1
+
+    def stem_down(idx):
+        if idx in beam_of:
+            pair = [idx, beam_of[idx]]
+            far = max(pair, key=lambda k: abs(staff_step(NOTES[k]) - 4))
+            return staff_step(NOTES[far]) >= 4
+        return staff_step(NOTES[idx]) >= 4
+
     stem_ends = []
-    for x, y, note, beat in positions:
-        down = staff_step(note) >= 4
+    for idx, (x, y, note, beat) in enumerate(positions):
+        down = stem_down(idx)
         if down:
             sx = x - 14
             draw.line([sx, y, sx, y + stem_len], fill=INK, width=4)
@@ -150,15 +179,9 @@ def render_with_pil():
             draw.line([sx, y, sx, y - stem_len], fill=INK, width=4)
             stem_ends.append((sx, y - stem_len, down))
 
-    starts = []
-    t = 0.0
-    for b in BEATS:
-        starts.append(t)
-        t += b
     i = 0
     while i < len(BEATS):
-        if BEATS[i] == 0.5 and i + 1 < len(BEATS) and BEATS[i + 1] == 0.5 \
-                and abs(starts[i] - round(starts[i])) < 1e-9:
+        if i in beam_of and beam_of[i] == i + 1:
             (sx1, sy1, d1), (sx2, sy2, d2) = stem_ends[i], stem_ends[i + 1]
             if d1:
                 by = max(sy1, sy2)

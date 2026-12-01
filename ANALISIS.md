@@ -191,3 +191,14 @@ grade entry baru lebih buruk dari entry lama, pick-final mengembalikan entry lam
 (v13 bila ≥ v10, else v10) sebelum 2 Des 15:00 WIB.
 Commit kandidat: v10 19cc775, v12 05e8461, v13 618026d. Gambar v13: 71.507 byte,
 sha256 f951597aa6bf56f58e2cab17850f0ce785f49a9da6c319d816d311505f4dfc3b.
+
+### Gate v13 (2 Des 2026, 00:40 WIB)
+
+16 duel gate (8 ref band 51–100, 2 arah; rute tokenharbor lalu slm/glm-5.3-flash:free
+setelah tokenharbor kehabisan kredensial — model juri sama, GLM-5.3-flash):
+**15/16 menang, WR 0,938, margin +1,75/duel (total +28), 0 blowout.**
+Satu-satunya kalah: No.0147 AB margin 2. H2H vs entry sekarang: 2-0 (+2/+2).
+Ambang §18.4: WR ≥0,90 LOLOS; margin ≥2,0 belum (+1,75) — pass kedua 16 duel berjalan
+untuk menggenapkan bukti margin. Prediksi placed tertulis: WR 0,938 melawan band
+51–100 memprediksi win rate final ≥0,70 (playoff top-10 heat, peluang top-8 nyata);
+entry sekarang rank 110/763 rate 0,5838 kalah H2H 0-2 dari v13. P(placed) 0,40–0,55.

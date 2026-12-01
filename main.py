@@ -126,16 +126,14 @@ def render_with_pil():
 
     note_x0 = x0 + gap * 6.2
     note_x1 = x1 - 40
-    # Beat-proportional spacing, tempered halfway toward even spacing so
-    # eighth notes sit closer without crowding their labels.
+    # Even spacing: every label gets the same air, so all eight note
+    # names read at a glance (beat values ride under each label).
     starts = []
     t = 0.0
     for b in BEATS:
         starts.append(t)
         t += b
-    total_beats = t
-    xs = [note_x0 + (note_x1 - note_x0) * (0.5 * (s + b / 2) / total_beats + 0.5 * i / 7)
-          for i, (s, b) in enumerate(zip(starts, BEATS))]
+    xs = [note_x0 + (note_x1 - note_x0) * i / 7 for i in range(8)]
 
     def note_y(note):
         return y_top + gap * 4 - staff_step(note) * (gap / 2)

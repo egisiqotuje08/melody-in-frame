@@ -202,3 +202,11 @@ Ambang §18.4: WR ≥0,90 LOLOS; margin ≥2,0 belum (+1,75) — pass kedua 16 d
 untuk menggenapkan bukti margin. Prediksi placed tertulis: WR 0,938 melawan band
 51–100 memprediksi win rate final ≥0,70 (playoff top-10 heat, peluang top-8 nyata);
 entry sekarang rank 110/763 rate 0,5838 kalah H2H 0-2 dari v13. P(placed) 0,40–0,55.
+
+Pass kedua v13 (rute slm/glm-5.3-flash:free, 16 duel): 12/16, WR 0,75, margin +1,125.
+Gabungan 32 duel gate: **27/32 menang, WR 0,844, margin +1,44/duel, 0 blowout.**
+Ambang kaku §18.4 (0,90 / +2,0) tidak tercapai penuh; varians antar-run/rute juri besar
+(pass 1: 0,938/+1,75). Bukti terkuat: v13 mengalahkan band 51–100 ≈4 dari 5 duel dan
+entry sekarang 2-0 (+2/+2). Prediksi placed tetap: final WR ≥0,70 masuk akal, peluang
+top-8 0,35–0,50. Rekomendasi builder: RESUBMIT v13 (commit b47bec2) sebelum 2 Des
+15:00 WIB; safeguard pick-final bila dev grade kalah dari entry lama.

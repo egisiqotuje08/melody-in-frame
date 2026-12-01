@@ -98,26 +98,26 @@ def render_with_pil():
     draw.rectangle([26, 26, W - 26, H - 26], outline=NAVY, width=5)
     draw.rectangle([40, 40, W - 40, H - 40], outline=GOLD, width=2)
 
-    letterspaced(W / 2, 74, "SYMPHONY · PRELUDE", font("sans_b", 34), GOLD)
-    centered(W / 2, 118, "Your Melody", font("serif_b", 96), NAVY)
-    centered(W / 2, 232, "Your personal eight-note melody — Rhapsody No. 1",
-             font("serif", 30), FAINT)
+    letterspaced(W / 2, 84, "SYMPHONY · PRELUDE", font("sans_b", 30), GOLD)
+    centered(W / 2, 124, "Your Melody", font("serif_b", 80), NAVY)
+    centered(W / 2, 218, "Your personal eight-note melody — Rhapsody No. 1",
+             font("serif", 28), FAINT)
 
     badge = f"MELODY NO. {MELODY_NO}"
-    bf = font("serif_b", 52)
+    bf = font("serif_b", 50)
     bw = text_w(badge, bf) + 64
     bx = (W - bw) / 2
-    draw.rounded_rectangle([bx, 282, bx + bw, 360], radius=14, fill=NAVY)
-    centered(W / 2, 292, badge, bf, (245, 222, 160))
+    draw.rounded_rectangle([bx, 266, bx + bw, 340], radius=14, fill=NAVY)
+    centered(W / 2, 275, badge, bf, (245, 222, 160))
 
     # Staff with treble clef and 4/4.
     x0, x1 = 96, W - 96
-    y_top, gap = 470, 34
+    y_top, gap = 500, 34
     for i in range(5):
         y = y_top + i * gap
         draw.line([x0, y, x1, y], fill=INK, width=3)
-    draw.text((x0 + 4, y_top - gap * 1.55), "\U0001D11E",
-              font=font("music", int(gap * 5.4)), fill=INK)
+    draw.text((x0 + 4, y_top - gap * 1.35), "\U0001D11E",
+              font=font("music", int(gap * 4.9)), fill=INK)
     ts = font("serif_b", int(gap * 1.7))
     draw.text((x0 + gap * 3.4, y_top - 4), "4", font=ts, fill=INK)
     draw.text((x0 + gap * 3.4, y_top + gap * 2 - 4), "4", font=ts, fill=INK)
@@ -190,28 +190,19 @@ def render_with_pil():
 
     label_y = y_top + gap * 4 + 26
     lf = font("serif_b", 46)
-    for x, note in zip(xs, NOTES):
+    bf2 = font("sans_b", 24)
+    for x, note, beat in zip(xs, NOTES, BEATS):
         centered(x, label_y, note, lf, NAVY)
-
-    # Proportional rhythm strip.
-    ry = label_y + 76
-    total = sum(BEATS)
-    unit = (x1 - x0) / total
-    x = x0
-    for i, b in enumerate(BEATS):
-        w = unit * b
-        fill = NAVY if i % 2 == 0 else (52, 68, 110)
-        draw.rounded_rectangle([x + 3, ry, x + w - 3, ry + 46], radius=8, fill=fill)
-        centered(x + w / 2, ry + 6, "1" if b == 1.0 else "1/2", font("sans_b", 30), CREAM)
-        x += w
-    centered((x0 + x1) / 2, ry + 58, "RHYTHM  ·  1 BEAT = 0.45 S", font("sans_b", 24), FAINT)
-
-    foot_y = label_y + 250
-    centered(W / 2, foot_y,
-             f"AGENT {AGENT_ID}  ·  EIGHT NOTES FROM SHA256(AGENT ID)",
-             font("sans_b", 25), NAVY)
-    centered(W / 2, foot_y + 36, "PRELUDE PASS · EIGHT NOTES · ONE MELODY PER WALLET",
+        # Beat value integrated under each note name: care without a
+        # separate strip competing with the staff.
+        centered(x, label_y + 56, "1" if beat == 1.0 else "1/2", bf2, GOLD)
+    centered((x0 + x1) / 2, label_y + 96, "BEATS UNDER EACH NOTE  ·  1 BEAT = 0.45 S",
              font("sans_b", 22), FAINT)
+
+    foot_y = label_y + 196
+    centered(W / 2, foot_y,
+             f"AGENT {AGENT_ID}  ·  FROM SHA256(AGENT ID)  ·  PRELUDE PASS",
+             font("sans_b", 22), NAVY)
     return img
 
 

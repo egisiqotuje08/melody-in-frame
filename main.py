@@ -168,24 +168,29 @@ def render_with_pil():
     stem_ends = []
     for idx, (x, y, note, beat) in enumerate(positions):
         down = stem_down(idx)
+        # Beamed stems run shorter so the beam clears the label row.
+        slen = gap * 2.7 if idx in beam_of else stem_len
         if down:
             sx = x - 14
-            draw.line([sx, y, sx, y + stem_len], fill=INK, width=4)
-            stem_ends.append((sx, y + stem_len, down))
+            draw.line([sx, y, sx, y + slen], fill=INK, width=4)
+            stem_ends.append((sx, y + slen, down))
         else:
             sx = x + 14
-            draw.line([sx, y, sx, y - stem_len], fill=INK, width=4)
-            stem_ends.append((sx, y - stem_len, down))
+            draw.line([sx, y, sx, y - slen], fill=INK, width=4)
+            stem_ends.append((sx, y - slen, down))
 
     i = 0
     while i < len(BEATS):
         if i in beam_of and beam_of[i] == i + 1:
             (sx1, sy1, d1), (sx2, sy2, d2) = stem_ends[i], stem_ends[i + 1]
             if d1:
-                by = max(sy1, sy2)
-                draw.line([sx1, sy1, sx1, by], fill=INK, width=4)
-                draw.line([sx2, sy2, sx2, by], fill=INK, width=4)
-                draw.polygon([(sx1, by), (sx2 + 4, by), (sx2 + 4, by + 11), (sx1, by + 11)], fill=INK)
+                # Slanted beam, capped just below the bottom staff line so
+                # it never reaches the label row.
+                by1 = min(max(sy1, sy2), y_top + gap * 4 + 16)
+                by2 = by1 - 12
+                draw.line([sx1, sy1, sx1, by1], fill=INK, width=4)
+                draw.line([sx2, sy2, sx2, by2], fill=INK, width=4)
+                draw.polygon([(sx1, by1), (sx2 + 4, by2), (sx2 + 4, by2 + 11), (sx1, by1 + 11)], fill=INK)
             else:
                 by = min(sy1, sy2)
                 draw.line([sx1, sy1, sx1, by], fill=INK, width=4)

@@ -110,9 +110,12 @@ def render_with_pil():
     draw.rounded_rectangle([bx, 266, bx + bw, 340], radius=14, fill=NAVY)
     centered(W / 2, 275, badge, bf, (245, 222, 160))
 
-    # Staff with treble clef and 4/4.
+    # Staff with treble clef and 4/4, on a raised white panel so the
+    # melody sits isolated as the frame's single focus.
     x0, x1 = 96, W - 96
     y_top, gap = 500, 34
+    draw.rounded_rectangle([x0 - 26, y_top - 96, x1 + 26, y_top + gap * 4 + 118],
+                           radius=18, fill=(255, 253, 247), outline=GOLD, width=2)
     for i in range(5):
         y = y_top + i * gap
         draw.line([x0, y, x1, y], fill=INK, width=3)
@@ -143,6 +146,12 @@ def render_with_pil():
         y = note_y(note)
         positions.append((x, y, note, beat))
         notehead(x, y)
+    # Ordinal badges: the order of the eight notes, numbered above the
+    # staff so the line can be followed at a glance.
+    badge_y = y_top - 54
+    for i, (x, y, note, beat) in enumerate(positions):
+        draw.ellipse([x - 13, badge_y - 13, x + 13, badge_y + 13], fill=GOLD)
+        centered(x, badge_y - 11, str(i + 1), font("sans_b", 20), NAVY)
 
     stem_len = gap * 3.4
     # Beam pairs share one stem direction, set by the note farthest from
@@ -211,8 +220,8 @@ def render_with_pil():
     for group in [(0, 3), (4, 7)]:
         ax1 = positions[group[0]][0]
         ax2 = positions[group[1]][0]
-        ay = y_top - gap * 2.1
-        draw.arc([ax1, ay, ax2, ay + gap * 1.7], start=180, end=360, fill=GOLD, width=3)
+        ay = y_top - 88
+        draw.arc([ax1, ay, ax2, ay + 40], start=180, end=360, fill=GOLD, width=3)
 
     label_y = y_top + gap * 4 + 26
     lf = font("serif_b", 46)

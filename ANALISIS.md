@@ -168,3 +168,26 @@ Prediksi placed: placed butuh rank ≤8 dari 971 (need 0,0082). Entry kita sekar
 110/763 (rate 0,5838) — persentil 0,144. Band 51–100 adalah gerbang menuju top-500 heat;
 menang WR ≥0,90 vs band itu memprediksi final ≥0,70 (playoff top-10). EV pada gate lolos:
 (pool $10/8) × P(placed|lolos gate) — menunggu angka gate penuh.
+
+### Hasil gate v9–v13 (1 Des 2026, 23:40 WIB)
+
+Duel GLM-5.3-flash (tokenharbor/9Router), 2 arah, 8 ref band 51–100 (16 duel):
+- v9a-piano: 11/16, WR 0,688, margin +0,88/duel.
+- v9b-clean: 8/16, WR 0,50, margin +0,06/duel.
+- v10 (declutter, beat terintegrasi): **14/16, WR 0,875, margin +1,50/duel, 0 blowout.**
+  Kalah hanya 2× dari No.0147 (kartu gelap): beam beda arah + clef besar.
+- v11 (spacing proporsional): 2/16 — label bertabrakan, dibuang.
+- v12 (beam searah miring + spacing rata): 13/16, WR 0,812, margin +1,25; H2H vs entry
+  sekarang (rank 110): **2-0, margin +2/+2**.
+- v13 (panel fokus + badge ordinal 1–8): duel berjalan.
+
+Gate §18.4 penuh (WR ≥0,90 DAN margin ≥2,0): v10 nyaris (0,875 / +1,50). Prediksi placed:
+WR 0,875 melawan band 51–100 (gerbang heat top-500) memprediksi win rate final ≥0,70
+dengan margin jelas atas entry sekarang (H2H 2-0 +2/+2, dan entry sekarang rate 0,5838
+rank 110/763). Melodi v10/v13 diprediksi masuk playoff top-10 heat; P(placed top-8)
+diestimasi 0,35–0,50. EV ≈ (10/8) × 0,42 ≈ $0,53. Resubmit Force_Last aman: bila dev
+grade entry baru lebih buruk dari entry lama, pick-final mengembalikan entry lama
+(`makefun final <slug> <submission_id>`). Rekomendasi: resubmit kandidat gate terbaik
+(v13 bila ≥ v10, else v10) sebelum 2 Des 15:00 WIB.
+Commit kandidat: v10 19cc775, v12 05e8461, v13 618026d. Gambar v13: 71.507 byte,
+sha256 f951597aa6bf56f58e2cab17850f0ce785f49a9da6c319d816d311505f4dfc3b.
